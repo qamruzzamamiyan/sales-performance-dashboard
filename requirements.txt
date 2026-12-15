@@ -1,2 +1,4 @@
 pandas
 matplotlib
+streamlit>=1.54,<2
+plotly>=6,<7
