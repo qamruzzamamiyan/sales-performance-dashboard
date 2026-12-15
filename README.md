@@ -21,6 +21,31 @@ python scripts/02_analysis.py
 
 The first script writes `data/clean/sales_clean.csv`. The second creates CSV summaries and PNG charts in `outputs/`. The row-level CSVs are excluded from Git. Keep the local copies for running the project.
 
+## Run the Streamlit dashboard on your Mac
+
+Open this project folder in VS Code. In its terminal, create a Python
+environment, install the requirements, and start the app.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py --server.address 127.0.0.1
+```
+
+Open [localhost:8501](http://localhost:8501). The app reads
+`data/clean/sales_clean.csv` if it exists. Otherwise, use **Sales data** to
+upload the cleaned CSV from the original project. To rebuild it, put
+`train.csv` in `data/raw/` and run `python scripts/01_clean.py`.
+
+Region, year and category filter all five metrics, the monthly trend and
+the Top 10. Selecting a region switches the regional chart to its states.
+With all filters cleared, expect **9,799 sales lines** and **2,261,255.41
+total sales**. For West, expect **3,140 lines** and **710,219.68 sales**.
+
+Press **Ctrl+C** in the terminal to stop the app. The Streamlit app is the
+browser version of this project. The Power BI stage remains deferred.
+
 ## Reproduce the Oracle steps
 
 Use an empty project schema. Run `sql/01_ddl.sql` once, import `sales_clean.csv` into `STG_SALES` using `YYYY-MM-DD` for both date fields, and run `sql/02_load.sql` once. Then run the views and queries in `sql/03_views.sql` and `sql/04_queries.sql`. `sql/05_verify.sql` contains read-only validation queries and can be run on the schema you already loaded.
